@@ -1,6 +1,12 @@
 *.iml
 .gradle
 /local.properties
+
+# Local Kotlin state and signing material
+.kotlin/
+*.jks
+*.keystore
+keystore.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml

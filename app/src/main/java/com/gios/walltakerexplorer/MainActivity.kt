@@ -40,7 +40,8 @@ lateinit var DI: String
 
 @SuppressLint("StaticFieldLeak")
 lateinit var webView: WebView
-var url = "https://walltaker.joi.how/"
+private const val WALLTAKER_BASE_URL = "https://www.walltaker.com"
+var url = "$WALLTAKER_BASE_URL/"
 
 lateinit var photo: ImageView
 lateinit var swipeRefreshLayout: SwipeRefreshLayout
@@ -111,7 +112,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun rand() {
         val link =
-            "https://walltaker.joi.how/api/links.json?online"
+            "$WALLTAKER_BASE_URL/api/links.json?online"
         link.httpGet().header("User-Agent" to "Walltaker Explorer")
             .responseString { _, response, result ->
                 if (response.statusCode == 200) {
@@ -122,7 +123,7 @@ class MainActivity : AppCompatActivity() {
                             .getJSONObject(Random.nextInt(jsonArray.length()))
                             .getInt("id")
                     webView.post {
-                        webView.loadUrl("https://walltaker.joi.how/links/$ran")
+                        webView.loadUrl("$WALLTAKER_BASE_URL/links/$ran")
                     }
                 }
             }
@@ -175,7 +176,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         R.id.action_home -> {
-            webView.loadUrl("https://walltaker.joi.how/")
+            webView.loadUrl("$WALLTAKER_BASE_URL/")
             photo.visibility = View.INVISIBLE
             true
         }
